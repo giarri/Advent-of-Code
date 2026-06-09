@@ -1,1 +1,1 @@
-just the aoc2024 to show to my fiends my biutiful soluscions
+just the aoc to share with my fiends my biutiful soluscions
