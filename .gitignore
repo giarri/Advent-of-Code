@@ -2,4 +2,5 @@
 .DS_Store
 .python-version
 **/puzzle.txt
-a.out
+*.o
+*.out
