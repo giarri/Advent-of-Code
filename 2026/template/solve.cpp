@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 
+using WeirdType std::vector<std::string>;
+
 // Reads puzzle input from example.txt or puzzle.txt.
 class InputReader {
 public:
@@ -28,46 +30,33 @@ public:
 private:
 	const char* path_;
 };
-//
-// Common interface: a strategy that turns a program into a step count.
+
 class Solver {
 public:
-	//explicit Solver() : ring_(ring) {}
+	explicit Solver() : a_(a) {}
 	virtual ~Solver() = default;
-	//virtual size_t solve(const std::string& program) const = 0;
+	virtual size_t solve(const std::string& program) const = 0;
 
 protected:
-	const int i;
+	const auto a_;
 };
 
 // Part 1: 
-class InOrderSolver : public Solver {
+class ASolver : public Solver {
 public:
 	using Solver::Solver;
-
+	size_t solve(const std::string& program) const override {
+		return 0;
+	}
 };
 
 // Part 2: 
 class FurthestSolver : public Solver {
 public:
-	FurthestSolver(const ColorRing& ring, std::string order = "rvbgyo")
-		: Solver(ring), order_(std::move(order)) {}
-
+	using Solver::Solver;
 	size_t solve(const std::string& program) const override {
-		size_t steps = 0;
-		char current = 'r';
-		for (char c : order_) {
-			auto count = std::count(program.begin(), program.end(), c);
-			if (count < 1) continue;
-			steps += ring_.distance(current, c);
-			steps += (count - 1) * ring_.size();
-			current = c;
-		}
-		return steps;
+		return 0;
 	}
-
-private:
-	std::string order_;
 };
 
 int main(int argc, char** argv) {
@@ -76,12 +65,9 @@ int main(int argc, char** argv) {
 		return 1;
 	}
 	auto source = static_cast<InputReader::Source>(std::atoi(argv[1]));
-	std::vector<>  a;
-	std::string program = InputReader(source).lines()[0];
-
-	int ring;
-	Solver part1(ring);
-	Solver part2(ring);
+	std::vector<int>  a = InputReader(source).lines();
+	Solver part1(a);
+	Solver part2(a);
 
 	std::cout << "Answer: " << part1.solve(program) << "\n";
 	std::cout << "Answer: " << part2.solve(program) << "\n";
